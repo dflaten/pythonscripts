@@ -41,6 +41,22 @@ python scripts/delete_s3_bucket_cli.py
 
 Python version is pinned in `.python-version` (3.13). `uv run` and `uv sync` will automatically use/download the correct interpreter.
 
+### Make targets
+
+A `Makefile` wraps the tooling below so the same commands can be run locally and in CI:
+
+```bash
+make            # list available targets
+make check      # lint + format check + type check (run this before committing)
+make lint       # uv run ruff check .
+make lint-fix   # uv run ruff check --fix .
+make format     # uv run ruff format .
+make format-check  # uv run ruff format --check .
+make typecheck  # uv run ty check .
+make fix        # lint-fix + format
+make clean      # remove tool caches
+```
+
 ### Lint / Format (ruff 0.17.1)
 
 ```bash
@@ -52,10 +68,10 @@ uv run ruff format --check .   # check formatting without writing
 
 Configuration lives in `pyproject.toml` under `[tool.ruff]` and `[tool.ruff.format]` / `[tool.ruff.lint]` (target-version `py313`, line-length 88).
 
-### Type check (ty 0.0.89)
+### Type check (ty 1.1.0)
 
 ```bash
-uv run ty check                # type check scripts/ + learning/
+uv run ty check .              # type check scripts/ + learning/
 uv run ty check --help         # options
 ```
 
@@ -78,6 +94,7 @@ The lockfile `uv.lock` is committed for reproducible installs. `.venv/`, `.ruff_
 
 ```
 .
+├── Makefile            # lint/format/type-check shortcuts
 ├── pyproject.toml      # project + tool config (ruff, ty, uv)
 ├── .python-version     # pinned Python 3.13
 ├── uv.lock             # reproducible lockfile
@@ -95,7 +112,7 @@ The lockfile `uv.lock` is committed for reproducible installs. `.venv/`, `.ruff_
 ```yaml
 - uses: astral-sh/setup-uv@v6
 - run: uv sync --dev
-- run: uv run ruff check .
-- run: uv run ruff format --check .
-- run: uv run ty check
+- run: make check   # lint + format check + type check
 ```
+
+The individual checks are equivalent to `uv run ruff check .`, `uv run ruff format --check .`, and `uv run ty check .`.

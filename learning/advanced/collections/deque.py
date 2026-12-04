@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
 from collections import deque
 import string
-'''
+
+"""
 deques (pronounced decks) are double-ended queues that are a
 replacement for a Python list. They are thread-safe and support
 memory efficient appends and pops from either side of the deque.
 
 In general if we need fast appends or fast pops, use a dequeu. If
 you need fast random access use a list.
-'''
+"""
 
 d = deque(string.ascii_lowercase)
 for letter in d:

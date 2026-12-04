@@ -1,2 +1,2 @@
 def spam():
-    print('spam ' * 3)
+    print("spam " * 3)

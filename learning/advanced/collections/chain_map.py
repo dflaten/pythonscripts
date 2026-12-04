@@ -4,14 +4,15 @@ import os
 
 from collections import ChainMap
 
-'''
+"""
 A ChainMap is a class that provides the abilityt o link multiple mappings
 together such that they end up being a single unit.
 
 When we create a chain of maps and then attempt to retrieve a value from
 it ChainMap will iterate through each map in it and pass back the first
 value defined for that key.
-'''
+"""
+
 
 def main():
     app_defaults = {"username": "admin", "password": "admin"}
@@ -29,7 +30,7 @@ def main():
 
 if __name__ == "__main__":
     # The first time main is called if we passed in a username we
-    # will have that printed. If we did not the app_defaul that 
+    # will have that printed. If we did not the app_defaul that
     # is set will be used.
     main()
     # Now that we set an environmental variable it will be used

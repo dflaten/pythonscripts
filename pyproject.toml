@@ -9,7 +9,7 @@ dependencies = []
 [dependency-groups]
 dev = [
     "ruff==0.17.1",
-    "ty==0.0.89",
+    "ty==1.1.0",
 ]
 
 [tool.uv]
@@ -83,7 +83,7 @@ respect-ignore-files = true
 [tool.ty.rules]
 # Start permissive; enable as strictness increases
 # See https://docs.astral.sh/ty/rules/ for full list
-unresolved-import = "error"
+import-not-found = "error"
 possibly-unresolved-reference = "error"
 unused-ignore-comment = "warn"
 
@@ -93,4 +93,4 @@ error-on-warning = false
 
 [[tool.ty.overrides]]
 include = ["learning/**"]
-rules = { possibly-unresolved-reference = "warn", unresolved-import = "warn", unused-ignore-comment = "ignore" }
+rules = { possibly-unresolved-reference = "warn", import-not-found = "warn", unused-ignore-comment = "ignore" }
