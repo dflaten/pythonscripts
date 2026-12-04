@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 
-'''
+"""
 Counter is a tool that supports fast tallies of things.
-'''
+"""
 
 from collections import Counter
 
 
 # For example we can count characters
-counter = Counter('critical')
+counter = Counter("critical")
 print(counter)
 print(counter["c"])
 
@@ -18,7 +18,7 @@ print(list(counter.elements()))
 print(counter.most_common(2))
 
 # Testing the subtract method which will subtract
-# the occurences in one counter from another 
+# the occurences in one counter from another
 # mapping or iterable.
 counter_one = Counter("superfluous")
 print(counter_one)

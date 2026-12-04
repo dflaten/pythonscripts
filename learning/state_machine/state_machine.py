@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-from learning.state_machine.tranisitions import Transitions 
 class StateMachine:
     def __init__(self):
         self.states = {}  # Dictionary to store states and their transitions
@@ -21,6 +20,8 @@ class StateMachine:
             print(f"Transitioned to state: {self.current_state}")
         else:
             print("Invalid input for the current state.")
+
+
 if __name__ == "__main__":
     # Create an instance of the state machine
     sm = StateMachine()

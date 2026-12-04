@@ -46,8 +46,7 @@ from contextlib import ExitStack
 
 filenames = []
 with ExitStack() as stack:
-    file_objects = [stack.enter_context(open(filename))
-        for filename in filenames]
+    file_objects = [stack.enter_context(open(filename)) for filename in filenames]
 ```
 
 Reentrant allows us to use a context more than once. 
@@ -57,11 +56,13 @@ This will produce an error:
 ```Python
 from contextlib import contextmanager
 
+
 @contextmanager
 def single():
     print("Hello")
     yield
     print("Exiting context manager")
+
 
 context = single()
 with context:

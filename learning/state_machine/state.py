@@ -1,11 +1,11 @@
-class State(object):
+class State:
     """
     We define a state object which provides some utility functions for the
     individual states within the state machine.
     """
 
     def __init__(self):
-        print ('Processing current state:', str(self))
+        print("Processing current state:", str(self))
 
     def on_event(self, event):
         """

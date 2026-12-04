@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-'''
+"""
 lru_cache
-This tool can be used to create a simple cache. It is 
+This tool can be used to create a simple cache. It is
 decorator that wraps a function iwth a memoizing callable
-that saves up to the maxsize the most recent calls. 
-'''
+that saves up to the maxsize the most recent calls.
+"""
 
 import urllib.error
 import urllib.request
@@ -17,7 +17,7 @@ def get_webpage(module):
     """
     Gets the specified Python module web page
     """
-    webpage = "https://docs.python.org/3/library/{}.html".format(module)
+    webpage = f"https://docs.python.org/3/library/{module}.html"
     try:
         with urllib.request.urlopen(webpage) as request:
             return request.read()
@@ -30,4 +30,4 @@ if __name__ == "__main__":
     for module in modules:
         page = get_webpage(module)
     if page:
-        print("{} module page found!".format(module))
+        print(f"{module} module page found!")
